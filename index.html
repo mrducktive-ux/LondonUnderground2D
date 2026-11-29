@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#111827">
+  <title>London Underground 2D — Bakerloo Line</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="roundel"><i></i></span><div><strong>LONDON UNDERGROUND 2D</strong><small>BAKERLOO LINE • DEVELOPMENT BUILD</small></div></div>
+    <div class="topmeta"><span id="clock">08:00</span><span id="weather">OVERCAST</span><span id="service">SERVICE RUNNING</span></div>
+  </header>
+  <main>
+    <section class="game-shell">
+      <div class="scene-wrap">
+        <canvas id="scene" aria-label="Side-on London Underground train simulator"></canvas>
+        <div class="hud">
+          <div class="hud-left"><span class="eyebrow">NEXT STATION</span><strong id="nextStation">Kenton</strong><small id="distance">1,200 m</small></div>
+          <div class="hud-right"><span class="eyebrow">SIGNAL</span><strong id="signal" class="green">GREEN</strong><small id="speedLimit">Limit 45 mph</small></div>
+        </div>
+        <div class="toast" id="toast">Service ready. Release brake to depart.</div>
+      </div>
+      <section class="console">
+        <div class="console-head"><div><span class="eyebrow">DRIVING DESK</span><strong>1972 Tube Stock • 7-car formation (visual prototype)</strong></div><div class="mode">SIMULATION</div></div>
+        <div class="instruments">
+          <div class="instrument speed"><label>SPEED</label><div><strong id="speed">0</strong><span>mph</span></div><small>Target: <b id="target">0</b> mph</small></div>
+          <div class="instrument"><label>POWER</label><strong id="powerRead">0%</strong><div class="meter"><i id="powerMeter"></i></div><small>Controller</small></div>
+          <div class="instrument"><label>BRAKE</label><strong id="brakeRead">100%</strong><div class="meter brake"><i id="brakeMeter"></i></div><small>Brake demand</small></div>
+          <div class="instrument"><label>PASSENGERS</label><strong id="passengers">—</strong><small id="crowding">Awaiting service</small></div>
+          <div class="instrument"><label>ON TIME</label><strong id="punctuality">—</strong><small>Schedule performance</small></div>
+        </div>
+        <div class="controls">
+          <div class="control-group">
+            <label>TRACTION</label>
+            <div class="control-row"><button id="powerDown" class="small">−</button><input id="power" type="range" min="0" max="100" value="0"><button id="powerUp" class="small">+</button></div>
+            <small>W / ↑ increase • S / ↓ decrease</small>
+          </div>
+          <div class="control-group">
+            <label>BRAKE</label>
+            <div class="control-row"><button id="brakeDown" class="small">−</button><input id="brake" type="range" min="0" max="100" value="100"><button id="brakeUp" class="small">+</button></div>
+            <small>Space / B apply • N release</small>
+          </div>
+          <div class="control-group buttons">
+            <label>TRAIN SYSTEMS</label>
+            <div class="button-row"><button id="doors" class="system">OPEN DOORS</button><button id="departure" class="system primary">CLOSE &amp; DEPART</button></div>
+            <small>E doors • H horn • R reset service</small>
+          </div>
+        </div>
+      </section>
+      <section class="lower">
+        <div class="panel route-panel"><div class="panel-title">ROUTE PROGRESS <span>BAKERLOO</span></div><div class="route-line" id="routeLine"></div><div class="route-foot"><span id="stationCount">1 / 25 stations</span><span>HARROW &amp; WEALDSTONE → ELEPHANT &amp; CASTLE</span></div></div>
+        <div class="panel timetable"><div class="panel-title">SERVICE INFORMATION <span id="period">MORNING PEAK</span></div><div class="info-row"><span>Current station</span><b id="currentStation">Harrow &amp; Wealdstone</b></div><div class="info-row"><span>Next scheduled arrival</span><b id="arrival">08:02</b></div><div class="info-row"><span>Doors</span><b id="doorState">CLOSED</b></div><div class="info-row"><span>Service status</span><b id="status">Ready to depart</b></div></div>
+      </section>
+      <section class="panel map-panel"><div class="panel-title">LINE DIAGRAM <span>NOT TO GEOGRAPHIC SCALE</span></div><div id="map" class="map"></div></section>
+    </section>
+  </main>
+  <footer>Independent fan-made simulator prototype. Not affiliated with Transport for London. Route and operating details are simplified for this development build.</footer>
+  <script src="game.js"></script>
+</body>
+</html>
